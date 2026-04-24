@@ -76,6 +76,22 @@
 
     footer{margin-top:36px;color:#a9c7ff;text-align:center;padding:20px}
 
+      .whatsapp-button {
+    background-color: #25D366;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .whatsapp-button:hover {
+    background-color: #1ebe5d;
+    transform: scale(1.05);
+  }
     /* responsive */
     @media (max-width:1000px){.hero{grid-template-columns:1fr}.grid-3{grid-template-columns:repeat(2,1fr)} }
     @media (max-width:640px){nav{display:none}.grid-3{grid-template-columns:1fr}}
@@ -228,6 +244,11 @@
             </div>
           </form>
         </div>
+
+        <button class="whatsapp-button" onclick="openWhatsApp()">
+  💬 Chat on WhatsApp
+</button>
+
       </section>
 
       <footer>
@@ -252,6 +273,15 @@
       alert('Thanks, ' + name + '! Your message has been sent (demo).');
       e.target.reset();
     }
+
+    function openWhatsApp() {
+  var phone = "2348012345678"; // replace with your number
+  var message = "Hello Samuel, I want to work with you";
+
+  var url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+
+  window.open(url, '_blank');
+}
   </script>
 </body>
 </html>
