@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Samuel Ayegbusi — UI/UX Designer & Fullstack Developer</title>
+  <meta name="description" content="Portfolio template with animated gradient background and parallax — Samuel Ayegbusi" />
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#eaf2ff;background:#020617}
+
+    /* Fullscreen animated gradient + video background (parallax layers) */
+    .bg-wrap{position:fixed;inset:0;z-index:-3;overflow:hidden}
+
+    /* Background video layer (use uploaded file or replace path) */
+    .bg-video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:100%;min-height:100%;width:auto;height:auto;object-fit:cover;filter:brightness(.2) saturate(.9);}
+
+    /* animated gradient overlay */
+    .bg-grad{position:absolute;inset:0;background:linear-gradient(120deg, rgba(144, 139, 245, 0.08), rgba(0,194,255,0.06));mix-blend-mode:screen;pointer-events:none}
+
+    /* moving noise/particle subtle layer (SVG data uri) */
+    .bg-noise{position:absolute;inset:0;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><filter id="n"><feTurbulence baseFrequency="0.8" numOctaves="1" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.02"/></svg>');opacity:.9;mix-blend-mode:overlay}
+
+    /* animated gradient ribbons */
+    .ribbon{position:absolute;inset:-20% -10% auto -10%;height:60vh;background:linear-gradient(90deg, rgba(108,99,255,0.16), rgba(0,194,255,0.14));filter:blur(80px);transform:rotate(-10deg);animation:ribbon-move 18s ease-in-out infinite alternate}
+    .ribbon.r2{top:auto;bottom:-20%;left:-5%;height:40vh;background:linear-gradient(90deg, rgba(255,118,117,0.08), rgba(255,196,102,0.06));transform:rotate(6deg);animation-duration:22s}
+    @keyframes ribbon-move{from{transform:translateY(-8%) rotate(-10deg) scale(1)}to{transform:translateY(8%) rotate(-12deg) scale(1.05)}}
+
+    /* Foreground subtle particles using pseudo-elements */
+    .particles{position:absolute;inset:0;pointer-events:none}
+    .particles::after{content:'';position:absolute;left:20%;top:10%;width:8px;height:8px;background:rgba(255,255,255,0.06);border-radius:50%;box-shadow:100px 50px 0 rgba(255,255,255,0.03),-160px 120px 0 rgba(255,255,255,0.03),260px 200px 0 rgba(255,255,255,0.02)}
+
+    /* Layout */
+    .wrap{max-width:1100px;margin:0 auto;padding:40px 24px}
+    header{display:flex;justify-content:space-between;align-items:center; gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo img{width:100px;height: 100px; border-radius: 100%;}
+    .brand .title{line-height:1}
+    .brand h1{font-size:18px;color:#fff;margin:0}
+    .brand p{color:#cfe6ff;font-size:13px;margin:0}
+
+    nav{display:flex;gap:12px}
+    nav a{color:rgba(255,255,255,0.9);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:700}
+    nav a:hover{background:rgba(248, 124, 182, 0.993)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center;margin-top:40px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:14px;border:1px solid rgba(255,255,255,0.04)}
+    .hero h2{font-size:34px;color:#fff;line-height:1.02;margin-bottom:12px}
+    .hero p{color:#dbefff}
+    .cta{margin-top:20px;display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,#6c63ff,#00c2ff);color:#021028;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(108,99,255,0.12)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#e9f6ff}
+
+    .hero-aside{background:rgba(255,255,255,0.02);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .hero-aside .avatar img{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#ffb86b,#ff6bcb);display:grid;place-items:center;color:#021026;font-weight:800}
+
+    /* Sections */
+    section{margin-top:30px}
+    h3{color:#fff;margin-bottom:12px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:rgba(255,255,255,0.02);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Skills */
+    .skills{display:flex;gap:10px;flex-wrap:wrap}
+    .tag{padding:8px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));color:#eaf6ff;font-weight:700}
+
+    /* Projects */
+    .project-preview{height:300px;border-radius:10px;background-size:cover;background-position:center;margin-bottom:12px}
+
+    /* Contact form */
+    .form{display:flex;flex-direction:column;gap:10px}
+    input,textarea,select{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.05);background:rgba(2,6,20,0.36);color:#eaf6ff}
+    textarea{min-height:140px}
+
+    footer{margin-top:36px;color:#a9c7ff;text-align:center;padding:20px}
+
+    /* responsive */
+    @media (max-width:1000px){.hero{grid-template-columns:1fr}.grid-3{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:640px){nav{display:none}.grid-3{grid-template-columns:1fr}}
+
+  </style>
+</head>
+<body>
+
+  <div class="bg-wrap" aria-hidden="true">
+    <!-- Replace the src with the uploaded mp4 path or a hosted mp4/gif URL -->
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="./0_World_Map_Globe_1920x1080.mov" type="video/mp4">
+      <!-- Fallback image layer -->
+      <img src="./fd89cce0b421b6b4d37959ffc4422efc.jpg" alt="background" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+    </video>
+    <div class="bg-grad"></div>
+    <div class="ribbon"></div>
+    <div class="ribbon r2"></div>
+    <div class="bg-noise"></div>
+    <div class="particles"></div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="./IMG-20240619-WA0032.jpg" alt=""></div>
+        <div class="title">
+          <h1 style="font-size: 30px;">Samuel Ayegbusi</h1>
+          <p style="margin-top: 10px;">UI/UX Designer & Fullstack Developer</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <h2>Designing meaningful experiences & building production-ready applications.</h2>
+          <p>I combine human-centred design with practical engineering to ship products that scale — from design systems to full-stack implementations.</p>
+
+          <div class="cta">
+            <a class="btn" href="#projects">View Projects</a>
+            <a class="btn ghost" href="#contact">Hire Me</a>
+          </div>
+
+          <div style="display:flex;gap:20px;margin-top:18px;align-items:center">
+            <div>
+              <small style="color:#a9c7ff">Experience</small>
+              <div style="font-weight:800;color:#fff">5+ years</div>
+            </div>
+            <div>
+              <small style="color:#a9c7ff">Clients</small>
+              <div style="font-weight:800;color:#fff">18+</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-aside">
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+            <div class="avatar"><img src="./IMG-20240619-WA0032.jpg" alt=""></div>
+            <div>
+              <div style="font-weight:800;color:#fff">Samuel Ayegbusi</div>
+              <div class="muted">UI/UX Designer & Fullstack Developer</div>
+            </div>
+          </div>
+          <p class="muted">Available for freelance and remote positions. Let's build something impactful.</p>
+        </aside>
+      </section>
+
+      <section style="margin-top: 120px;" id="about">
+        <h3>About</h3>
+        <div class="card">
+          <p>I am a multidisciplinary designer and developer focused on solving real user problems. My approach blends user research, information architecture, interaction design, and front-end engineering to deliver cohesive digital products. My goal is to create meaningful digital experiences for all users.</p>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h3>Skills</h3>
+        <div class="card">
+          <div class="skills">
+            <div class="tag">UI/UX</div>
+            <div class="tag">User Research</div>
+            <div class="tag">React</div>
+            <div class="tag">React Native</div>
+            <div class="tag">Node.js</div>
+            <div class="tag">Design Systems</div>
+            <div class="tag">Accessibility</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h3>Featured Projects</h3>
+        <div class="grid-3">
+          <div class="project card">
+            <div class="project-preview" style="background-image:url('./church\ connect.webp')"></div>
+            <h4>Church Connect — Mobile</h4>
+            <p class="muted">Community app with announcements, forum, donations, and admin dashboards.</p>
+          </div>
+
+          <div class="project card">
+            <div class="project-preview" style="background-image:url('./edulearn.png')"></div>
+            <h4>School Learning Platform</h4>
+            <p class="muted">E‑learning system for JSS–SSS with parent and teacher dashboards.</p>
+          </div>
+
+          <div class="project card">
+            <div class="project-preview" style="background-image:url('./Donation.png')"></div>
+            <h4>Donation Management Dashboard</h4>
+            <p class="muted">Admin UX for tracking donations, receipts, and analytics.</p>
+          </div>
+
+          <div class="project card">
+            <div class="project-preview" style="background-image:url('./fitness.png')"></div>
+            <h4>Fitness App</h4>
+            <p class="muted">Fitness App with daily notifications, exercises, progress tracking and admin dashboards.</p>
+          </div>
+
+          <div class="project card">
+            <div class="project-preview" style="background-image:url('./messaging.png')"></div>
+            <h4>Messaging Platform</h4>
+            <p class="muted">Messaging platforms with friends. user, friends and admin dashboard</p>
+          </div>
+
+          <div class="project card">
+            <div class="project-preview" style="background-image:url('./e-commerce.jpg')"></div>
+            <h4>E-Commerce Dashboard</h4>
+            <p class="muted">Platform for buying nd selling with users and admin dashboard</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h3>Contact</h3>
+        <div class="card" style="margin-top:12px">
+          <form class="form" onsubmit="submitContact(event)">
+            <input id="name" placeholder="Your name" required />
+            <input id="email" type="email" placeholder="Email address" required />
+            <input id="subject" placeholder="Subject" required />
+            <textarea id="message" placeholder="Your message" required></textarea>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+              <button class="btn" type="submit">Send Message</button>
+              <div class="muted">Or email: samuelayegbusi804@gmail.com</div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        © Samuel Ayegbusi • UI/UX Designer & Fullstack Developer
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // parallax on scroll: translate the video layer slightly for depth
+    const video = document.querySelector('.bg-video');
+    function parallaxScroll(){
+      const y = window.scrollY || window.pageYOffset;
+      // small upward shift based on scroll
+      video.style.transform = `translate(-50%, calc(-50% + ${y * 0.12}px)) scale(1.02)`;
+    }
+    window.addEventListener('scroll', parallaxScroll, {passive:true});
+
+    function submitContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      alert('Thanks, ' + name + '! Your message has been sent (demo).');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
